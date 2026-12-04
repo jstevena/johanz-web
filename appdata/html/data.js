@@ -65,7 +65,7 @@ const CONTACT_LINKS = [
     href: "mailto:johanz@duck.com",
     icon: "fa-solid fa-envelope",
     platform: "Email",
-    value: "johanz@duck.com",
+    value: "contact@johanz.my.id",
     className: "btn-email"
   },
   {
@@ -81,8 +81,6 @@ const CONTACT_LINKS = [
 const ABOUT = {
   headline: "I edit videos (sometimes), and keep a home network alive.",
   intro: [
-    "Short films, event after movies, and the occasional VFX experiment I'm not sure I'm qualified for.",
-	"I honestly only open Adobe apps once a year, lol",
     "Outside of that I'm deep in networking and self-hosting. That part lives on the blog."
   ]
 };
