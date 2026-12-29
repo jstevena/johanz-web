@@ -20,7 +20,7 @@ document.getElementById('videos').addEventListener('click', e => {
   b.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" title="${b.getAttribute('aria-label')}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
 });
 
-fill('marquee', [0, 1], () => [...STACK, ...TOOLS.map(t => t[1])].map(s => `<span>${s}</span>`).join(''));
+fill('marquee', [0, 1, 2, 3], () => [...STACK, ...STACK, ...STACK].map(s => `<span>${s}</span>`).join(''));
 
 // muncul saat di-scroll
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -34,3 +34,31 @@ addEventListener('scroll', () => {
   const max = document.documentElement.scrollHeight - innerHeight;
   document.getElementById('progress').style.transform = `scaleX(${max ? scrollY / max : 0})`;
 }, { passive: true });
+
+// scroll halus saat menu atau tombol section diklik
+let frame;
+const stop = () => cancelAnimationFrame(frame);
+['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(n => addEventListener(n, stop, { passive: true }));
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  const el = a && document.querySelector(a.getAttribute('href'));
+  if (!el || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  stop();
+  const from = scrollY;
+  const nav = document.querySelector('.nav').offsetHeight;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const to = a.hash === '#top' ? 0 : Math.min(max, el.getBoundingClientRect().top + from - nav);
+  const duration = Math.min(1200, 500 + Math.abs(to - from) * 0.25);
+  let start;
+  const step = now => {
+    start ??= now;
+    const t = Math.min(1, (now - start) / duration);
+    const ease = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+    scrollTo(0, from + (to - from) * ease);
+    if (t < 1) frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
+  history.pushState(null, '', a.hash);
+});
