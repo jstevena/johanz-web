@@ -20,7 +20,6 @@ document.getElementById('videos').addEventListener('click', e => {
   b.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" title="${b.getAttribute('aria-label')}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
 });
 
-fill('marquee', [0, 1, 2, 3], () => [...STACK, ...STACK, ...STACK].map(s => `<span>${s}</span>`).join(''));
 
 // muncul saat di-scroll
 const io = new IntersectionObserver(es => es.forEach(e => {
