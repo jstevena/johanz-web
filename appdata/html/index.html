@@ -7,20 +7,25 @@
 <meta name="description" content="Portfolio of Johanes Steven: video editing work and a self-hosted home network.">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
+<div id="progress"></div>
 <header class="nav">
   <a href="#top"><b>Johanes Steven</b></a>
-  <nav><a href="#work">Work</a><a href="#homelab">Homelab</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#work">Work</a><a href="#homelab">Homelab</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://blog.johanz.my.id" target="_blank" rel="noopener noreferrer">Blog</a></nav>
 </header>
 <main id="top">
   <section class="hero">
-    <h1>I edit videos and run my own network.</h1>
+    <h1>I <em>edit videos</em> and run my own <em>network</em>.</h1>
     <p>Short movies, event after movies and VFX experiments on one side. OpenWrt, Docker and self-hosted services on the other.</p>
     <a class="btn" href="#work">See my work</a>
     <a class="btn ghost" href="mailto:contact@johanz.my.id">Email me</a>
+    <div class="timeline" aria-hidden="true"><i style="--w:34%"></i><i style="--w:22%"></i><i style="--w:28%"></i><i style="--w:18%"></i><i style="--w:46%"></i><i style="--w:40%"></i><b></b></div>
   </section>
+
+  <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
 
   <section id="work">
     <h2>Selected work</h2>
@@ -54,7 +59,7 @@
   <section id="contact">
     <h2>Have a video or a network to sort out?</h2>
     <a class="mail" href="mailto:contact@johanz.my.id">contact@johanz.my.id</a>
-    <ul class="chips" id="links"></ul>
+    <ul class="social" id="links"></ul>
   </section>
 </main>
 <footer>Johanes Steven © 2026</footer>

@@ -18,10 +18,13 @@ const TOOLS = [
   ["propresenter", "ProPresenter", "Live event presentation"]
 ];
 const LINKS = [
-  ["YouTube, video archive", "https://www.youtube.com/@johanes_steven_a"],
-  ["YouTube, personal", "https://www.youtube.com/@johanes_aldestya"],
-  ["Instagram", "https://instagram.com/johanes_steven.a"],
-  ["Threads", "https://www.threads.com/@johanes_steven.a"],
-  ["GitHub", "https://github.com/jstevena"],
-  ["Discord", "https://discord.com/users/395147717233475587"]
+  // [icon Font Awesome, nama, keterangan, url, warna]
+  ["fa-brands fa-youtube", "Johanes Steven", "Edited Video Archive", "https://www.youtube.com/@johanes_steven_a", "#ff0033"],
+  ["fa-brands fa-youtube", "Mas Johanes", "Personal Channel", "https://www.youtube.com/@johanes_aldestya", "#ff0033"],
+  ["fa-brands fa-instagram", "Instagram", "@johanes_steven.a", "https://instagram.com/johanes_steven.a", "#d62976"],
+  ["fa-brands fa-threads", "Threads", "@johanes_steven.a", "https://www.threads.com/@johanes_steven.a", "#777"],
+  ["fa-brands fa-github", "GitHub", "github.com/jstevena", "https://github.com/jstevena", "#8b949e"],
+  ["fa-brands fa-discord", "Discord", "@biji.meledak", "https://discord.com/users/395147717233475587", "#5865f2"],
+  ["fa-solid fa-blog", "Blog", "blog.johanz.my.id", "https://blog.johanz.my.id", "#f08c00"],
+  ["fa-solid fa-envelope", "Email", "contact@johanz.my.id", "mailto:contact@johanz.my.id", "#12a594"]
 ];
